@@ -1,0 +1,12 @@
+{
+  "name": "publications-archive",
+  "version": "1.0.0",
+  "description": "Academic publications archiver and portfolio generator",
+  "main": "archive.js",
+  "scripts": {
+    "archive": "node archive.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT"
+}
