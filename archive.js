@@ -498,8 +498,8 @@ function formatStatLine(counts, key, name) {
 }
 
 function formatPubDetails(pub) {
-    let details = `   *${pub.authors}*\n`;
-    details += `   *${pub.venue}*, ${pub.year}.\n`;
+    let details = `*${pub.authors}*\n`;
+    details += `*${pub.venue}*, ${pub.year}.\n`;
 
     const links = [];
     if (pub.localPdfPath) {
@@ -512,11 +512,11 @@ function formatPubDetails(pub) {
     }
 
     if (links.length > 0) {
-        details += `   ${links.join(' | ')}\n`;
+        details += `${links.join(' | ')}\n`;
     }
 
     const bibtexStr = pub.raw || `@misc{${pub.canonicalKey},\n  title = {${pub.title}},\n  author = {${pub.authors}},\n  year = {${pub.year}}\n}`;
-    details += `\n   <details>\n   <summary>Cite (BibTeX)</summary>\n\n   \`\`\`bibtex\n${bibtexStr}\n   \`\`\`\n   </details>\n\n`;
+    details += `\n<details>\n<summary>Cite (BibTeX)</summary>\n\n\`\`\`bibtex\n${bibtexStr}\n\`\`\`\n</details>\n\n`;
 
     return details;
 }
@@ -556,7 +556,7 @@ function generateReadme(publications) {
 
         pubsInYear.forEach((pub, index) => {
             const pubNum = index + 1;
-            markdown += `${pubNum}. **${pub.title}**\n`;
+            markdown += `**[${pubNum}] ${pub.title}**\n`;
             markdown += formatPubDetails(pub);
         });
 
